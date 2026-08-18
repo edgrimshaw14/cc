@@ -3,20 +3,27 @@
 Read this in Review mode. `scripts/tracker.py report` does the arithmetic; this covers
 what the numbers mean and what to do about them.
 
-## The four metrics
+## The five metrics
 
-The report specifies four additions, none needing anything beyond a spreadsheet. The
-tracker implements all four.
+The report specified four additions, none needing anything beyond a spreadsheet.
+Ed's 5,000-follower target added a fifth, tracked the same way. The tracker implements
+all five.
 
 1. **Reply-to-view ratio, per post.** Separates genuine conversation (the flagship
    pattern) from view-only algorithmic reach (the reactive pattern). This is the single
    most useful number, because raw views conflate the two.
-2. **Email sign-ups since last review.** Once capture is live, this is the first real
+2. **Follower count against the 5,000 target.** Log it at every review
+   (`tracker.py followers --count N`). Report the current number, the change since
+   last time, and — if Ed has a date in mind — the pace needed to get there. This is a
+   growth metric, not a quality one: it can rise while the two below stay flat, and
+   that combination is worth naming explicitly rather than letting a rising follower
+   count read as unqualified good news.
+3. **Email sign-ups since last review.** Once capture is live, this is the first real
    owned-audience number Cutting Comment will ever have had. Enter it manually at each
    review — it comes from the site, not from X.
-3. **Citations logged.** Every quote, repost, or mention by a named third-party account,
+4. **Citations logged.** Every quote, repost, or mention by a named third-party account,
    journalist or publication, dated and linked.
-4. **Split reporting by post type.** Reach, conversation, and relationship posts judged
+5. **Split reporting by post type.** Reach, conversation, and relationship posts judged
    separately.
 
 ## Benchmarks
@@ -40,20 +47,24 @@ at 68 views is doing its job.
 Weekly (five minutes) and monthly (proper read).
 
 **Weekly:**
-1. Append the week's posts with settled metrics (24–48h old).
+1. Append the week's posts with settled metrics (24–48h old), including any
+   reply-targeting posts from Mode 3.
 2. Log any citations. Prompt Ed on follow-ups — thanking the account, or noting a
    contact worth building.
-3. Note any article that went out without a flagship post. That's the leak.
+3. Log the current follower count.
+4. Note any article that went out without a flagship post. That's the leak.
 
 **Monthly:**
 1. Run `tracker.py report --days 30`.
 2. Read each format against its own bar.
-3. Report email sign-ups and citations first, view counts second. If those two aren't
-   moving, a high-view month is not a good month — say so plainly.
+3. Report the follower count and its pace toward 5,000, then email sign-ups and
+   citations, then view counts last. If sign-ups and citations aren't moving while
+   followers are, say so plainly — the number is growing faster than what it's for.
 4. Look for the pattern behind outliers rather than the outlier itself. One post at
    12,000 views tells you less than three flagships holding above 0.15% reply-to-view.
 5. Close with a concrete next fortnight: which articles need flagship posts, which
-   citations need following up, which relationships are worth a direct reply.
+   citations need following up, which relationships are worth a direct reply, and
+   whether reply-targeting needs to happen more often to stay on pace for 5,000.
 
 ## The 90-day cadence
 

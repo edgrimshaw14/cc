@@ -1,6 +1,6 @@
 ---
 name: x-amplification
-description: Turn Ed Grimshaw's finished articles into X (Twitter) launch packs for @mindmodeller, and run the weekly/monthly review that tracks whether it is working. Use this whenever Ed has an article ready to promote, asks to "write the X posts for this", "launch this on X", "get some traction on this piece", "what should I tweet about this", wants a reactive post about someone else's take, wants to log a citation or repost by another account, or asks how his X presence is performing. Also trigger proactively the moment an article is finished, published, or handed over via article-poster — a piece that goes live without a launch pack is the exact failure this skill exists to prevent. Covers hook writing, tag selection, the link-in-reply rule, quote-card pairing, the citation log, and the reply-to-view review. Not for writing the article itself (see clarkson-writer) or posting it to the site (see article-poster).
+description: Turn Ed Grimshaw's finished articles into X (Twitter) launch packs for @mindmodeller, grow his follower count toward his 5,000 target, and run the weekly/monthly review that tracks whether it is working. Use this whenever Ed has an article ready to promote, asks to "write the X posts for this", "launch this on X", "get some traction on this piece", "what should I tweet about this", wants a reactive post about someone else's take, has spotted a high-view/low-reply post worth jumping into, asks how to grow his following or hit 5,000 followers, wants to log a citation, a repost, or a follower count, or asks how his X presence is performing. Also trigger proactively the moment an article is finished, published, or handed over via article-poster — a piece that goes live without a launch pack is the exact failure this skill exists to prevent. Covers hook writing, tag selection, the link-in-reply rule, quote-card pairing, reply-targeting on other accounts' posts, the citation and follower log, and the reply-to-view review. Not for writing the article itself (see clarkson-writer) or posting it to the site (see article-poster).
 license: Personal use for Ed Grimshaw
 ---
 
@@ -31,7 +31,16 @@ Views are not the goal. They are a leading indicator at best, and the report fou
 highest-view post in the sample generated almost no conversation at all. When you have
 to trade reach for either of the two things above, take the trade.
 
-## Four modes
+**Where the 5,000-follower target fits.** Ed has set an explicit number, and that's a
+fine thing to track and push toward — followers are the audience the flagship-post and
+reply-targeting work actually recruits from. But treat it as a milestone on the way to
+owned audience and standing, not a replacement for them: a follower is still rented
+attention until they're on the email list or have cited Ed somewhere. Report the
+follower count honestly at every review, and keep pushing the two things underneath it
+in parallel. Growing to 5,000 rented followers and building nothing durable underneath
+would be the report's central failure mode all over again, just at a bigger number.
+
+## Five modes
 
 Work out which one Ed is asking for. If it's ambiguous, the article-launch mode is
 almost always the right guess.
@@ -40,7 +49,8 @@ almost always the right guess.
 |---|---|---|
 | **Launch** | An article is finished or published | A full launch pack (below) |
 | **React** | Someone else's take is worth responding to | A reactive post + its mandatory follow-up |
-| **Log** | A post went out, or someone cited Ed | Rows appended to the tracker |
+| **Spot** | Ed's found a high-view/low-reply post to jump into | An evaluation plus a drafted reply |
+| **Log** | A post went out, someone cited Ed, or the follower count moved | Rows appended to the tracker |
 | **Review** | "How's my X doing?", weekly/monthly check | A performance read against benchmarks |
 
 ---
@@ -140,7 +150,54 @@ is worth less than a good one written now.
 
 ---
 
-## Mode 3 — Log
+## Mode 3 — Spot: reply targeting
+
+This is the most direct lever for follower growth specifically, and it's a different
+mechanic from Launch and React: instead of building an audience for Ed's own post, it
+borrows a moment where a much bigger account already has one.
+
+**The limitation to be honest about first.** There is no live feed into X from this
+environment — it can't scan the platform and surface candidates on its own. This mode
+runs on what Ed hands over: a URL, a screenshot, or pasted text plus the visible
+metrics. That's a real constraint, not a formality — say so if Ed asks for tweets to
+be "found" rather than evaluated, and point him at `references/reply-targeting.md` for
+what to look for while he's scrolling, so the spotting stays fast even without a scraper.
+
+**What makes a candidate worth it.** A post with a view count well above its reply
+count, from an account with real reach, in a topic Ed can add something genuine to —
+racing, gambling regulation, or the racing-politics crossover. The mechanism is the
+same one Section 1 of the report already documented: the reactive post in the sample
+hit 9,453 views on low single-digit replies, meaning most viewers saw the post and left
+without a reason to engage further. A sharp, substantive reply sitting under a post
+like that gets seen by everyone who scrolls the replies — reach Ed didn't have to build
+himself.
+
+**What makes a reply work.** It has to earn its place, not just occupy it:
+
+- Add something the original post didn't say — a fact, a consequence, a specific
+  disagreement. A reply that just agrees is invisible; one that restates the post in
+  different words reads as low-effort and can read as engagement-farming.
+- Stay tightly on the original point. This is not the place for a tangent, however
+  good — that's what a flagship post is for.
+- Post early. A sharp reply at position 3 gets read by everyone scrolling the thread; the
+  same reply at position 40 barely gets seen. If the post is more than a couple of hours
+  old with a long reply count already, it's usually not worth it.
+- No link, no self-promotion in the reply itself. The account is the payoff here, not
+  the article — the reply's job is to make people curious enough to click through to
+  Ed's profile, not to sell them something mid-thread.
+
+Present it as: the candidate post (what it says, its account, its view/reply numbers),
+a one-line read on why it's worth it, and the drafted reply. If the post is a weak
+target — low view count, already saturated with replies, or nothing genuine to add —
+say so rather than forcing a reply onto it.
+
+Log every reply sent this way (`tracker.py post --format relationship`) so the review
+can see whether reply-targeting is actually converting into profile visits and follows
+over time, not just guess.
+
+---
+
+## Mode 4 — Log
 
 Two logs, both handled by `scripts/tracker.py`. Run `python scripts/tracker.py --help`
 for the exact flags.
@@ -157,9 +214,13 @@ than any follower count, and it takes five minutes a week.
 When a citation gets logged, prompt Ed on follow-up — thanking the account, or noting
 it as a contact worth building. An uncultivated citation is a wasted one.
 
+**Follower count** — a running number, not a per-post metric. Log it at each weekly or
+monthly check (`tracker.py followers --count N`) so growth toward 5,000 has a real
+trend line instead of a single memory of where it started.
+
 ---
 
-## Mode 4 — Review
+## Mode 5 — Review
 
 Run `python scripts/tracker.py report` and interpret it. The script does the
 arithmetic; the value you add is the reading.
@@ -174,13 +235,18 @@ gets mistaken for a failing one:
 - **Relationship replies** — judge on who replied, not how many. 68 views is normal and
   fine; these reach participants and thread visitors by design.
 
-Then report on the two things that actually matter: **email sign-ups** since the last
-review, and **citations logged**. If those two aren't moving, a good month of view
-counts is not a good month.
+Then report on the three things that actually matter: **follower count** against the
+5,000 target (current number, change since last review, and the pace needed to hit it
+by whatever date Ed has in mind, if he's given one), **email sign-ups** since the last
+review, and **citations logged**. If sign-ups and citations aren't moving while
+followers are, say that plainly too — it means growth is outrunning the durable side,
+which is worth flagging even though it's not bad news exactly.
 
 Close every review with a concrete next fortnight — which articles need flagship posts,
-which citations need following up. See `references/measurement.md` for the full
-procedure and the 90-day cadence the report set out.
+which citations need following up, and whether the reply-targeting pace (Mode 3) needs
+to pick up to stay on track for 5,000. See `references/measurement.md` for the full
+procedure and `references/reply-targeting.md` for what to look for when spotting
+candidates.
 
 ---
 
@@ -190,8 +256,12 @@ procedure and the 90-day cadence the report set out.
   algorithm findings, and the reasoning behind each rule. Read when a call is close.
 - `references/post-craft.md` — how to build hooks, choose tags, and structure threads,
   with worked examples. Read when drafting a launch pack.
-- `references/measurement.md` — metric definitions, review procedure, 90-day cadence.
-  Read in Review mode.
+- `references/reply-targeting.md` — what to look for while spotting candidates, how to
+  judge a target fast, and the wider set of follower-growth levers beyond
+  reply-targeting. Read in Spot mode, or whenever Ed asks what else moves the follower
+  count.
+- `references/measurement.md` — metric definitions, review procedure, 90-day cadence,
+  and how to read progress toward the 5,000 target. Read in Review mode.
 
 ## Working with Ed's other skills
 
