@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+.venv/
+.env
+skills/racemetrics-dashboard/exports/
+skills/racemetrics-dashboard/state.json
