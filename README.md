@@ -20,3 +20,27 @@ Ed's 5,000-follower target:
   count and pace toward 5,000
 
 Install by copying to `~/.claude/skills/`.
+
+## `skills/adversarial-review`
+
+Stress-tests any piece of writing or AI output — an article, report, analysis, code,
+argument, or plan — by assembling 3-4 domain experts chosen fresh for that specific
+piece, not a fixed panel, and running each one through a genuine Test / Verify /
+Falsify pass before combining them into a single accountable verdict:
+
+- **Panel selection** — reasons about who the right adversaries are for this content
+  (a practitioner, a methodologist, a skeptic with an adversarial incentive, an
+  adjacent-domain challenger), named with why, so the panel can be redirected
+- **Test** — checks internal consistency: does the logic, arithmetic, or code actually
+  do what it claims on its own terms
+- **Verify** — separates sourced/derivable claims from ones merely asserted with
+  confidence, checking live against outside sources where tools allow
+- **Falsify** — steelmans the strongest opposing case and hunts for the specific fact
+  or edge case that would break each load-bearing claim
+- **Synthesis** — where the panel agrees it holds up, convergent weaknesses (highest
+  confidence), contested points, and a plain robustness verdict
+- **Dials** — quick pass vs. deep audit, a nameable domain focus, lens
+  priority/exclusion, and an iterate mode that diffs a revision against the prior
+  verdict
+
+Install by copying to `~/.claude/skills/`.
