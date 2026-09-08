@@ -20,3 +20,26 @@ Ed's 5,000-follower target:
   count and pace toward 5,000
 
 Install by copying to `~/.claude/skills/`.
+
+## `skills/trainer-deep-dive`
+
+A repeatable, evidence-based deep dive on any UK/Irish racehorse trainer, run from
+Ed's Proform and Racehorse Base subscription exports (uploaded as files — Claude
+cannot log into either platform). Interrogates whatever column layout the export
+actually has rather than assuming a fixed schema, then computes:
+
+- Strike rate & ROI trend by year, with sample-size-aware confidence throughout
+- Course / going / distance / class splits (win %, Impact Value, A/E index)
+- Market value (A/E index, ROI at SP) — the core betting-relevant read
+- Seasonal & fitness angles (first-time-out, days-since-run bands)
+- Jockey & owner relationships
+- Race-type and big-race/festival specialism, ranked by prize money
+- Equipment-change and market-move signals
+- Yard trajectory (string-size proxy, prize-money trend, succession)
+
+Delivers a long-form "analyst dossier" report as both a `.docx` and a published
+Artifact dashboard, covering up to the trainer's full 20-year record. Empirical-Bayes
+shrinkage (`scripts/compute_metrics.py`) keeps small-sample subgroups from being
+over-read — see `references/statistical-rigour.md` for the reasoning.
+
+Install by copying to `~/.claude/skills/`.
