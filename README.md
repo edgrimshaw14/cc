@@ -20,3 +20,30 @@ Ed's 5,000-follower target:
   count and pace toward 5,000
 
 Install by copying to `~/.claude/skills/`.
+
+## `skills/defensible-analysis`
+
+Run a quantitative comparison on observational data and write it up so it survives
+hostile expert review. Built from a post-mortem on the September 2026 female-vs-male
+jockeys note (`references/worked-example.md` records its eight failures and the
+corrected figures).
+
+Seven stages, in order:
+
+- **Identify** — state what the design can and cannot prove *before* computing.
+  The recurring trap: an actual/expected ratio tests the benchmark's calibration,
+  not the groups' quality
+- **Pre-specify** — estimand, primary outcome, equivalence margin, falsification
+  criterion, all before seeing a result
+- **Audit** — recompute every derived column; check normalisation and overround
+- **Analyse** — `scripts/stratified.py` does CIs on differences, TOST equivalence,
+  clustering design effects, direct standardisation, inverse-variance pooling with
+  I², Holm, and directional sign tests
+- **Register confounds** — with a mandatory direction-of-bias column
+- **Verify citations** — against the source, in the paper's own units
+- **Red-team, then write** — steelman the opposite conclusion first
+
+`assets/commissioning-prompt.md` is the ready-to-use prompt for handing this
+standard to another model or analyst.
+
+Install by copying to `~/.claude/skills/`.
