@@ -40,12 +40,13 @@ searched for.
 | How to judge a change (gates, SQL) | `references/evaluation.md` |
 | Proposals awaiting Ed, and their evidence | `references/improvement-backlog.md` |
 | What was approved and changed, and when | `references/changelog.md` |
+| Private data store, pull and push routine | `references/storage.md` |
 
 **This GitHub repo is public. Never commit `race-code-data/`** (it is gitignored): it holds
-RaceMetrics ratings and RMP, licensed for Ed's private use only. Cloud sessions are ephemeral, so the
-data must persist in a private store. Use the store named in `references/storage.md`; if that file
-says none has been chosen, keep the data in the session, finish the task, and tell Ed it was not
-persisted. Code and references (aggregate findings only, no runner-level data) may be committed.
+RaceMetrics ratings and RMP, licensed for Ed's private use only. Data persists in Ed's private
+claude.ai artifact "Race Code Data": **pull from it at the start of every run and push to it at
+the end**, exactly as `references/storage.md` says. Code and references (aggregate findings only,
+no runner-level data) may be committed to this repo.
 
 ## Modes
 
