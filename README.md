@@ -20,3 +20,16 @@ Ed's 5,000-follower target:
   count and pace toward 5,000
 
 Install by copying to `~/.claude/skills/`.
+
+## `skills/race-code` and the `race-code` agent
+
+Race Code is the daily RaceMetrics Card. The `race-code` subagent (`.claude/agents/race-code.md`)
+and skill run it as a measured system:
+
+- **Audit** each card before racing (wrong day or race count, missing RMP, invalid prices, rule breaches)
+- **Settle** the morning after against Betfair SP (`scripts/rc.py`, stdlib only)
+- **Review** weekly: log loss against the market and BSP, A/E, P/L with bootstrap intervals
+- **Propose** improvements with evidence (`references/improvement-backlog.md`); nothing in the
+  card method changes until Ed approves it (`references/changelog.md`)
+
+Data and reports persist in `race-code-data/`.
