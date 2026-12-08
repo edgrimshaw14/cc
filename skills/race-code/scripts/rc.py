@@ -72,6 +72,7 @@ def cmd_extract(a):
     if not isinstance(D, list) or not D:
         die("no race data (const D) found in %s" % a.card)
     track = js_const(text, "L")
+    model_block = js_const(text, "M")  # Card Builder contract: model, blend and thresholds used
     h1 = re.search(r"<h1>(.*?)</h1>", text, re.S)
     title = re.search(r"<title>(.*?)</title>", text, re.S)
     races = []
@@ -95,7 +96,7 @@ def cmd_extract(a):
         "date": a.date, "slug": a.slug, "stage": a.stage,
         "extracted_at": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z",
         "header": h1.group(1).strip() if h1 else None, "title": title.group(1).strip() if title else None,
-        "races": races, "track_record": track,
+        "races": races, "track_record": track, "model_block": model_block,
     }
     issues = audit(card)
     card["audit"] = issues
@@ -158,6 +159,15 @@ def audit(card):
                 add("HIGH", "%s %s is a best bet at %.2f, above the 21.0 cap" % (tag, x["horse"], pr))
             if x["oppose_rank"] and pr and pr > 4.5:
                 add("HIGH", "%s %s opposed at %.2f, above the 4.5 cap" % (tag, x["horse"], pr))
+    M = card.get("model_block")
+    if not isinstance(M, dict):
+        add("MEDIUM", "no model block (const M): the card does not record the model, blend and thresholds "
+                      "it used, so its data price cannot be tracked (see card-builder-instructions.md)")
+    else:
+        if M.get("card_date") and M["card_date"] != card["date"]:
+            add("HIGH", "model block card_date %s does not match %s" % (M["card_date"], card["date"]))
+        if not M.get("spec_version"):
+            add("MEDIUM", "model block has no spec_version")
     nb = sum(bool(x["best_rank"]) for x in runners)
     if card.get("stage") == "final" and rmp_n and nb == 0:
         add("INFO", "RMP present but no best bets qualified: check whether the 10%/10% thresholds are too tight")

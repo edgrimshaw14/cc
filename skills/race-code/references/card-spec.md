@@ -1,6 +1,6 @@
 # Card spec: the method the RaceMetrics Card follows
 
-The contract between the card builder (claude.ai chat sessions) and this agent. The agent audits
+The contract between the Card Builder (a claude.ai Project; see `card-builder-instructions.md`) and this agent. The agent audits
 cards against it and changes it only through an approved proposal (see `changelog.md`).
 
 **Baseline: as documented on the card of 9 December 2026** (artifact "RaceMetrics Card Wednesday",

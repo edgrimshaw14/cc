@@ -41,6 +41,7 @@ searched for.
 | Proposals awaiting Ed, and their evidence | `references/improvement-backlog.md` |
 | What was approved and changed, and when | `references/changelog.md` |
 | Private data store, pull and push routine | `references/storage.md` |
+| Contract with the Card Builder (a claude.ai Project the agent cannot open) | `references/card-builder-instructions.md` |
 
 **This GitHub repo is public. Never commit `race-code-data/`** (it is gitignored): it holds
 RaceMetrics ratings and RMP, licensed for Ed's private use only. Data persists in Ed's private
@@ -127,8 +128,8 @@ Ed approves a named proposal ("approve RC-001"). Then:
 2. Add a changelog entry: what changed, why (link the evidence), the expected effect, and the
    **review date and kill rule** (what result by when would reverse it).
 3. Mark the backlog item APPROVED with the date.
-4. Tell Ed exactly what the card builder must now do differently. The cards are built in claude.ai
-   chats, so the spec is the contract: the next card should follow it, and the audit should check it
+4. Tell Ed exactly what the Card Builder must now do differently, as a short block he can paste
+   into the Card Builder project (a claude.ai Project this agent cannot open). The spec is the contract: the next card should follow it, and the audit should check it
    where it can (add a rule).
 
 Never change thresholds, weights or rules on the card, in the spec, or in a published artifact
